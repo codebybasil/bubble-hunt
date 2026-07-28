@@ -1,0 +1,765 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #3fc7e0 0%, #4d8ef7 45%, #5f6fff 100%);
+}
+
+/* ==================== Background Bubbles ==================== */
+
+.bg-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(1.8rem);
+  -webkit-backdrop-filter: blur(1.8rem);
+  border: 0.12rem solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset -0.4rem -0.4rem 0.8rem rgba(255, 255, 255, 0.08),
+    inset 0.5rem 0.5rem 1.4rem rgba(255, 255, 255, 0.35),
+    0 0 2rem rgba(255, 255, 255, 0.18);
+  z-index: 1;
+  animation: bgFloat 8s ease-in-out infinite alternate;
+}
+
+.bg-bubble.bubble-1 {
+  width: clamp(9rem, 18vw, 24rem);
+  height: clamp(9rem, 18vw, 24rem);
+  top: 0;
+  left: 0;
+  transform: translate(-35%, -35%);
+}
+
+.bg-bubble.bubble-2 {
+  width: clamp(6.5rem, 14vw, 18rem);
+  height: clamp(6.5rem, 14vw, 18rem);
+  bottom: 0;
+  right: 0;
+  transform: translate(35%, 35%);
+  animation-delay: -3s;
+}
+
+.bg-bubble.bubble-3 {
+  width: clamp(3rem, 6vw, 8rem);
+  height: clamp(3rem, 6vw, 8rem);
+  top: 12%;
+  right: 12%;
+  opacity: 0.35;
+  animation-delay: -5s;
+}
+
+.bg-bubble.bubble-4 {
+  width: clamp(2.5rem, 5vw, 6rem);
+  height: clamp(2.5rem, 5vw, 6rem);
+  left: 10%;
+  bottom: 15%;
+  opacity: 0.3;
+  animation-delay: -7s;
+}
+
+@keyframes bgFloat {
+  0% {
+    transform: translate(-35%, -35%) translateY(0);
+  }
+  100% {
+    transform: translate(-35%, -35%) translateY(-1.5rem);
+  }
+}
+
+.bg-bubble.bubble-2 {
+  animation-name: bgFloat2;
+}
+
+@keyframes bgFloat2 {
+  0% {
+    transform: translate(35%, 35%) translateY(0);
+  }
+  100% {
+    transform: translate(35%, 35%) translateY(1.5rem);
+  }
+}
+
+.bg-bubble.bubble-3,
+.bg-bubble.bubble-4 {
+  animation-name: bgFloatSmall;
+}
+
+@keyframes bgFloatSmall {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-1rem);
+  }
+}
+
+/* ==================== Glass Card ==================== */
+
+.glass-card {
+  width: min(88%, 90rem);
+  height: 90vh;
+  height: min(90vh, 90dvh);
+  display: flex;
+  align-items: center;
+  padding: clamp(0.9rem, 2vw, 2rem) clamp(1rem, 2.5vw, 3rem)
+    clamp(0.6rem, 1vw, 1rem);
+  position: relative;
+  overflow: hidden;
+  z-index: 10;
+  border-radius: clamp(1rem, 2.5vw, 2rem);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(2rem);
+  -webkit-backdrop-filter: blur(2rem);
+  border: 0.08rem solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 2rem 4rem rgba(0, 0, 0, 0.15),
+    inset 0 0.08rem rgba(255, 255, 255, 0.2);
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.08) 18%,
+    transparent 40%
+  );
+  pointer-events: none;
+}
+
+/* ==================== Content ==================== */
+
+.glass-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.glass-content h1 {
+  color: white;
+  font-weight: 700;
+}
+
+.glass-content p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ==================== Header ==================== */
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(0.6rem, 1.5vw, 2rem);
+  padding-bottom: clamp(0.8rem, 1.5vw, 2rem);
+  border-bottom: 0.08rem solid rgba(255, 255, 255, 0.12);
+  margin-bottom: clamp(0.6rem, 1vw, 1.2rem);
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1vw, 1rem);
+  user-select: none;
+}
+
+.logo-circle {
+  width: clamp(2.6rem, 4vw, 3.8rem);
+  height: clamp(2.6rem, 4vw, 3.8rem);
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(1rem);
+  border: 0.08rem solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.logo-circle:hover {
+  transform: scale(1.08);
+}
+
+.logo-circle i {
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  color: white;
+}
+
+.logo-text h1 {
+  font-family: "Baloo 2", sans-serif;
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  color: white;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.logo-text p {
+  margin-top: 0.1rem;
+  font-size: clamp(0.65rem, 1vw, 0.9rem);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==================== Stats ==================== */
+
+.game-stats {
+  display: flex;
+  gap: clamp(0.4rem, 0.8vw, 1rem);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin: 1rem;
+}
+
+.stat-box {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.4rem, 0.7vw, 0.8rem);
+  padding: clamp(0.5rem, 0.8vw, 0.8rem) clamp(0.6rem, 0.9vw, 1rem);
+  border-radius: clamp(0.6rem, 1vw, 1rem);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(1rem);
+  border: 0.08rem solid rgba(255, 255, 255, 0.12);
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.stat-box i {
+  font-size: clamp(0.8rem, 1.1vw, 1.1rem);
+  color: white;
+  flex-shrink: 0;
+}
+
+.stat-box small {
+  display: block;
+  font-size: clamp(0.6rem, 0.75vw, 0.75rem);
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.1rem;
+  white-space: nowrap;
+}
+
+.stat-box strong {
+  font-size: clamp(0.85rem, 1.1vw, 1.1rem);
+  color: white;
+}
+
+.stat-game {
+  user-select: none;
+}
+
+/* ==================== Play Button ==================== */
+
+.play-btn {
+  cursor: pointer;
+  user-select: none;
+  transform-origin: center;
+  transition:
+    transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0.6rem 1.4rem rgba(0, 0, 0, 0.18);
+    width: clamp(100px, 19vw, 70px);
+  flex-shrink: 0;
+}
+
+.play-btn .play small {
+  color: #3f5fe0;
+}
+
+.play-btn .play i {
+  color: #3f5fe0;
+}
+
+.play-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0.8rem 1.8rem rgba(0, 0, 0, 0.22);
+}
+
+.play-btn:active {
+  transform: scale(0.92);
+  transition: transform 0.08s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.play {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+.play small {
+  margin: 0;
+}
+
+.play i {
+  font-size: clamp(0.8rem, 1vw, 1.1rem);
+}
+
+/* ==================== Footer ==================== */
+
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: clamp(0.5rem, 0.8vw, 0.8rem);
+  margin-top: auto;
+  border-top: 0.08rem solid rgba(255, 255, 255, 0.12);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.game-footer p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(0.65rem, 0.9vw, 0.9rem);
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.game-footer i {
+  color: white;
+  flex-shrink: 0;
+}
+
+/* ==================== Signature ==================== */
+
+.signature {
+  height: clamp(28px, 3.5vw, 40px);
+  width: fit-content;
+  padding: 0 clamp(8px, 1vw, 15px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.3rem, 0.5vw, 0.6rem);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(1rem);
+  -webkit-backdrop-filter: blur(1rem);
+  border: 0.08rem solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 0.08rem rgba(255, 255, 255, 0.18),
+    0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(0.7rem, 0.9vw, 0.88rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.signature:hover {
+  background: rgba(255, 255, 255, 0.85);
+  color: #3f5fe0;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.signature i {
+  color: #f59e0b;
+  font-size: clamp(0.7rem, 0.9vw, 0.9rem);
+}
+
+.signature span {
+  white-space: nowrap;
+  letter-spacing: 0.02rem;
+}
+
+.tag-code {
+  color: white;
+  font-weight: 700;
+  transition: color 0.1s ease;
+}
+
+.signature:hover .tag-code {
+  color: #3f5fe0;
+}
+
+/* ==================== Bubble Area ==================== */
+
+.bubble-area {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 0.3rem 0;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.grid-bubble-box {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(clamp(3rem, 11vw, 5rem), 1fr)
+  );
+  grid-auto-rows: 1fr;
+  gap: clamp(0.3rem, 0.8vw, 0.6rem);
+  justify-items: center;
+  align-content: start;
+  padding: 0 2px;
+  overflow: hidden;
+}
+
+/* ==================== Single Bubble ==================== */
+
+.bubble {
+  width: 100%;
+  max-width: clamp(3rem, 11vw, 5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(0.8rem, 2.8vw, 1.3rem);
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.18) 35%,
+    rgba(255, 255, 255, 0.08)
+  );
+  backdrop-filter: blur(1rem);
+  -webkit-backdrop-filter: blur(1rem);
+  border: 0.08rem solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0.3rem 0.3rem 1rem rgba(255, 255, 255, 0.45),
+    inset -0.35rem -0.35rem 0.8rem rgba(255, 255, 255, 0.08),
+    0 0.8rem 1.6rem rgba(0, 0, 0, 0.18);
+  text-shadow: 0 0.08rem 0.2rem rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease;
+  animation: bubbleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes bubbleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bubble:hover {
+  transform: scale(1.1);
+}
+
+.bubble:active {
+  transform: scale(0.88);
+  transition: transform 0.08s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Wrong pop shake */
+.bubble.wrong {
+  animation: bubbleShake 0.4s ease;
+}
+
+@keyframes bubbleShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+/* Correct pop */
+.bubble.pop {
+  animation: bubblePop 0.35s ease forwards;
+}
+
+@keyframes bubblePop {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 0.8;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+/* Score float */
+.score-float {
+  position: fixed;
+  pointer-events: none;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 800;
+  color: #34d399;
+  text-shadow: 0 0 0.5rem rgba(52, 211, 153, 0.5);
+  z-index: 999;
+  animation: floatUp 0.7s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-3rem) scale(1.3);
+  }
+}
+
+/* ==================== Game Over ==================== */
+
+.game-over-msg {
+  grid-column: 1 / -1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 1vw, 1rem);
+  padding: clamp(2rem, 4vw, 3rem) 0;
+  animation: gameOverIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes gameOverIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.game-over-msg .go-title {
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 0.15rem 0.4rem rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.05rem;
+}
+
+.game-over-msg .go-score {
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.game-over-msg .go-score strong {
+  color: #34d399;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+}
+
+/* ==================== Responsive — Medium screens ==================== */
+
+@media (max-width: 900px) {
+  .game-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(0.5rem, 1.2vw, 1rem);
+  }
+
+  .logo {
+    justify-content: center;
+  }
+
+  .game-stats {
+    justify-content: center;
+  }
+
+  .stat-box {
+    flex: 1;
+    min-width: calc(33% - 0.4rem);
+    justify-content: center;
+  }
+
+  .play-btn {
+    flex: 1;
+    min-width: calc(33% - 0.4rem);
+    max-width: calc(33% - 0.4rem);
+  }
+}
+
+@media (max-width: 768px) {
+    .grid-bubble-box {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(clamp(3rem, 11vw, 4rem), 1fr)
+  );
+  grid-auto-rows: 1fr;
+  gap: clamp(0.3rem, 0.8vw, 0.6rem);
+  justify-items: center;
+  align-content: start;
+  padding: 0 2px;
+  overflow: hidden;
+}
+}
+/* ==================== Responsive — Small screens ==================== */
+
+@media (max-width: 600px) {
+  .stat-box {
+    flex: 1 1 calc(50% - 0.3rem);
+    min-width: 0;
+    max-width: none;
+    padding: clamp(0.4rem, 1.2vw, 0.6rem) clamp(0.5rem, 1.5vw, 0.8rem);
+    gap: 0.3rem;
+  }
+
+  .play-btn {
+    flex: 1 1 calc(50% - 0.3rem);
+    max-width: none;
+  }
+
+  .game-footer {
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: center;
+  }
+
+  .game-footer p {
+    justify-content: center;
+  }
+}
+
+/* ==================== Responsive — Tiny screens ==================== */
+
+@media (max-width: 360px) {
+  .game-stats {
+    gap: 0.3rem;
+  }
+
+  .stat-box {
+    flex: 1 1 100%;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .play-btn {
+    flex: 1 1 100%;
+  }
+
+  .logo-circle {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  .logo-text h1 {
+    font-size: 1.1rem;
+  }
+
+  .logo-text p {
+    font-size: 0.6rem;
+  }
+}
+
+/* ==================== Final override ==================== */
+
+html,
+body {
+  overflow: hidden;
+}
+
+/* Target pulse highlight */
+.target-pulse {
+  animation: targetGlow 0.6s ease;
+}
+
+@keyframes targetGlow {
+  0% {
+    text-shadow: 0 0 0 rgba(52, 211, 153, 0);
+  }
+  50% {
+    text-shadow: 0 0 1rem rgba(52, 211, 153, 0.8);
+  }
+  100% {
+    text-shadow: 0 0 0 rgba(52, 211, 153, 0);
+  }
+}
+
+/* Timer warning */
+.timer-warning {
+  color: #f87171 !important;
+  animation: timerPulse 1s ease infinite;
+}
+
+@keyframes timerPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

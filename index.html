@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Bubble Hunt</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1fae7.svg"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Background Bubbles -->
+    <div class="bg-bubble bubble-1"></div>
+    <div class="bg-bubble bubble-2"></div>
+    <div class="bg-bubble bubble-3"></div>
+    <div class="bg-bubble bubble-4"></div>
+
+    <!-- Main Glass Card -->
+    <main class="glass-card">
+      <div class="glass-content">
+        <!-- Header -->
+        <header class="game-header">
+          <div class="logo">
+            <div class="logo-circle">
+              <i class="fa-solid fa-hands-bubbles"></i>
+            </div>
+            <div class="logo-text">
+              <h1>Bubble Hunt</h1>
+              <p>Find. Match. Pop.</p>
+            </div>
+          </div>
+
+          <div class="game-stats">
+            <div class="stat-box stat-game">
+              <i class="fa-solid fa-crosshairs"></i>
+              <div>
+                <small>Target</small>
+                <strong id="target-value">9</strong>
+              </div>
+            </div>
+
+            <div class="stat-box stat-game">
+              <i class="fa-regular fa-clock"></i>
+              <div>
+                <small>Timer</small>
+                <strong id="timer-value">60</strong>
+              </div>
+            </div>
+
+            <div class="stat-box stat-game">
+              <i class="fa-solid fa-trophy"></i>
+              <div>
+                <small>Score</small>
+                <strong id="score-value">0</strong>
+              </div>
+            </div>
+
+            <div
+              class="stat-box play-btn"
+              id="play-btn"
+              role="button"
+              tabindex="0"
+              aria-label="Start Game"
+            >
+              <div class="play">
+                <small id="play-btn-text">Start Game</small>
+                <i class="fa-solid fa-play" id="play-btn-icon"></i>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Bubble Area -->
+        <section class="bubble-area">
+          <div class="grid-bubble-box" id="grid-bubble-box">
+            <div class="bubble"><span>9</span></div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="game-footer">
+          <p>
+            <i class="fa-solid fa-lightbulb"></i>
+            <span>Stay focused and beat your best score.</span>
+          </p>
+          <span>
+            <div class="signature">
+              <i class="fa-solid fa-laptop-code"></i>
+              <span>codebybasil</span>
+              <div class="tag-code">&lt;/&gt;</div>
+            </div>
+          </span>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
